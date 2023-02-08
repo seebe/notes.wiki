@@ -72,11 +72,13 @@ saveenv
 
 
 
-
+## show root of each partition
+<pre>
 setenv list 'ls mmc 1:2 /*.txt ; ls mmc 1:3 /*.txt ; ls mmc 1:4 /'
 setenv list 'echo partition 2 ; ls mmc 1:2 / ; echo partition 3 ; ls mmc 1:3 / ; echo partition 4 ; ls mmc 1:4 /'
 saveenv
 run list
+</pre>
 
 ## boot from any partition
 <pre>
