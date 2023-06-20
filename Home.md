@@ -5,3 +5,5 @@ Welcome to the notes wiki!
 
 [[RZ/G2UL SMARC Boot]]
 
+[[RZ/G2H HiHope Boot]]
+
