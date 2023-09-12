@@ -16,6 +16,14 @@ setenv bootargs root=/dev/mmcblk1p2 rootwait init=/bin/sh ; booti 0x48080000 –
 setenv bootargs root=/dev/mmcblk1p2 rootwait ; booti 0x48080000 - 0x48000000
 </pre>
 
+## When using init=/bin/sh
+After boot:
+<pre>
+#Mount things needed by this script
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+</pre>
+
 ## 16MB
 tftpboot 0x41080000 /smarc-rzg2l/Image && dcache flush
 tftpboot 0x41000000 /smarc-rzg2l/r9a07g044l2-smarc.dtb && dcache flush
