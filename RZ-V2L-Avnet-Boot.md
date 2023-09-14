@@ -3,6 +3,8 @@
 PC - build with devtool (in docker)
 <pre>
 cd /home/renesas/yocto/avnet_rzv2l/yocto_rzboard/build/tmp/work-shared/rzboard/kernel-build-artifacts
+
+make drivers/gpu/drm/rcar-du/rzg2l_mipi_dsi.o
 make -j12 Image
 </pre>
 
