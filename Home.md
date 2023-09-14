@@ -7,3 +7,4 @@ Welcome to the notes wiki!
 
 [[RZ/G2H HiHope Boot]]
 
+[[RZ/V2L Avnet Boot]]
