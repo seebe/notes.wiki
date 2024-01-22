@@ -1,9 +1,13 @@
 ## Copy kernel over Eth and boot
+On Host:
 <pre>
 ./build.sh k _all
 ./build.sh k deploy
 cp -va rz_linux-cip/.deploy/smarc-rzg2l /var/lib/tftpboot/
+</pre>
 
+On Board:
+<pre>
 setenv ipaddr 10.10.10.60 ; setenv ethaddr 00:ee:ee:11:22:33 ; setenv serverip 10.10.10.30
 
 setenv ipaddr 10.10.10.110    # The ip address of your board
