@@ -10,8 +10,8 @@ On Board:
 <pre>
 
 # Disable 60 sec watchdog
-=> wdt dev watchdog@12800800
-=> wdt stop
+=> wdt dev watchdog@12800800 ; wdt stop
+
 
 setenv ipaddr 10.10.10.60 ; setenv ethaddr 00:ee:ee:11:22:33 ; setenv serverip 10.10.10.30
 
