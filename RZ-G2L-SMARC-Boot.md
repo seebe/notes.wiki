@@ -93,6 +93,7 @@ run list
 </pre>
 
 ## boot from any partition
+Commands to make the u-boot macros
 <pre>
 setenv part 2
 setenv sd_part_boot1 'mmc dev 1 ; ext4load mmc 1:${part} 0x48080000 /boot/Image ; ext4load mmc 1:${part} 0x48000000 /boot/r9a07g044l2-smarc.dtb'
@@ -100,4 +101,9 @@ setenv sd_part_boot2 'setenv bootargs root=/dev/mmcblk1p${part} rootwait ; booti
 setenv sd_2_boot 'setenv part 2 ; run sd_part_boot1 sd_part_boot2'
 setenv sd_3_boot 'setenv part 3 ; run sd_part_boot1 sd_part_boot2'
 setenv sd_4_boot 'setenv part 4 ; run sd_part_boot1 sd_part_boot2'
+</pre>
+
+Commands to run:
+<pre>
+=> run sd_2_boot
 </pre>
