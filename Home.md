@@ -10,8 +10,8 @@ Welcome to the notes wiki!
 [[RZ/V2L Avnet Boot]]
 
 # BSP Builds
-[[VLP/G v3.0.6-update3 for RZ/G2H]]
-[[VLP/G v3.0.6-update3 for RZ/G2L]]
+* [[VLP/G v3.0.6-update3 for RZ/G2H]]
+* [[VLP/G v3.0.6-update3 for RZ/G2L]]
 
 
 **General Notes**
