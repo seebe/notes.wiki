@@ -86,8 +86,18 @@ saveenv
 
 ## show root of each partition
 <pre>
+
+# SD Card
 setenv list 'ls mmc 1:2 /*.txt ; ls mmc 1:3 /*.txt ; ls mmc 1:4 /'
 setenv list 'echo partition 2 ; ls mmc 1:2 / ; echo partition 3 ; ls mmc 1:3 / ; echo partition 4 ; ls mmc 1:4 /'
+saveenv
+run list
+
+echo partition 2 ; ls mmc 1:2 / ; echo partition 3 ; ls mmc 1:3 / ; echo partition 4 ; ls mmc 1:4 /
+loadaddr=0x58000000
+
+# eMMC Flash
+setenv list_mmc 'echo partition 1 ; ls mmc 0:1 / ; echo partition 2 ; ls mmc 0:2 / ; echo partition 3 ; ls mmc 0:3 / ; echo partition 4 ; ls mmc 0:4 /'
 saveenv
 run list
 </pre>
