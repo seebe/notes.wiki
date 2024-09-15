@@ -92,7 +92,7 @@ saveenv
 run list
 </pre>
 
-## boot from any partition
+## Boot from any partition (SD Card)
 Commands to make the u-boot macros
 <pre>
 setenv part 2
@@ -107,6 +107,25 @@ Commands to run:
 <pre>
 => run sd_2_boot
 </pre>
+
+## Boot from any partition (eMMC Flash)
+Commands to make the u-boot macros
+<pre>
+setenv mmc_part_boot_a 'mmc dev 0 ; ext4load mmc 0:${part} 0x48080000 /boot/Image ; ext4load mmc 0:${part} 0x48000000 /boot/r9a07g044l2-smarc.dtb'
+setenv mmc_part_boot_b 'setenv bootargs root=/dev/mmcblk0p${part} rootwait ; booti 0x48080000 - 0x48000000'
+setenv mmc_1_boot 'setenv part 1 ; run mmc_part_boot_a mmc_part_boot_b'
+setenv mmc_2_boot 'setenv part 2 ; run mmc_part_boot_a mmc_part_boot_b'
+setenv mmc_3_boot 'setenv part 3 ; run mmc_part_boot_a mmc_part_boot_b'
+setenv mmc_4_boot 'setenv part 4 ; run mmc_part_boot_a mmc_part_boot_b'
+saveenv
+</pre>
+
+Commands to run:
+<pre>
+=> run mmc_1_boot
+</pre>
+
+
 
 ## Format eMMC as ext4 (4 partitions)
 <pre>
