@@ -107,3 +107,64 @@ Commands to run:
 <pre>
 => run sd_2_boot
 </pre>
+
+## Format eMMC as ext4 (4 partitions)
+<pre>
+fdisk /dev/mmcblk0
+
+m for help
+
+# delete any existing partition
+d
+
+# make 4 primary ext4 partitions, 2GB each. They are only 2GB to make them format faster.
+n  p  1  {enter} +2G
+n  p  2  {enter} +2G
+n  p  3  {enter} +2G
+n  p     {enter} +2G     << note that it does not ask you for the partition number
+w
+
+
+
+# format the new partitions
+$ mkfs.ext4 /dev/mmcblk0p1
+$ mkfs.ext4 /dev/mmcblk0p2
+$ mkfs.ext4 /dev/mmcblk0p3
+$ mkfs.ext4 /dev/mmcblk0p4
+</pre>
+
+
+## Program BSP int eMMC over Ethernet
+
+On board:
+<pre>
+mkdir -p /mnt/mmcblk0p1 ; mount /dev/mmcblk0p1 /mnt/mmcblk0p1
+mkdir -p /mnt/mmcblk0p2 ; mount /dev/mmcblk0p2 /mnt/mmcblk0p2
+mkdir -p /mnt/mmcblk0p3 ; mount /dev/mmcblk0p3 /mnt/mmcblk0p3
+mkdir -p /mnt/mmcblk0p4 ; mount /dev/mmcblk0p4 /mnt/mmcblk0p4
+
+ifconfig    #  to get the ip address for SCP
+</pre>
+
+On PC:
+* Connect with WinSCP to board, and drag file core-image-qt-smarc-rzg2l.tar.bz2 into /mnt/mmcblk0p1
+* Use scp to copy to board
+** scp core-image-qt-smarc-rzg2l.tar.bz2 root@10.10.10.218/mnt         (command does not work yet)
+
+On board:
+<pre>
+$ cd /mnt/mmcblk0p1
+$ tar -xf core-image-qt-smarc-rzg2l.tar.gz
+$ touch "core-image-qt-smarc-rzg2l_vlp_v3.0.6-update3.txt"
+
+$ sync ; cd / ;  umount /mnt/mmcblk0p1
+$ reboot
+</pre>
+Boot:
+<pre>
+=> setenv part 1
+=> mmc dev 0 ; ext4load mmc 0:${part} 0x48080000 /boot/Image ; ext4load mmc 0:${part} 0x48000000 /boot/r9a07g044l2-smarc.dtb
+=> setenv bootargs root=/dev/mmcblk0p1 rootwait ; booti 0x48080000 - 0x48000000
+
+</pre>
+
