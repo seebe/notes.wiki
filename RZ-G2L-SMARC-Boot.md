@@ -134,7 +134,7 @@ $ mkfs.ext4 /dev/mmcblk0p4
 </pre>
 
 
-## Program BSP int eMMC over Ethernet
+## Program BSP into eMMC over Ethernet
 
 On board:
 <pre>
