@@ -160,7 +160,8 @@ $ touch "core-image-qt-smarc-rzg2l_vlp_v3.0.6-update3.txt"
 $ sync ; cd / ;  umount /mnt/mmcblk0p1
 $ reboot
 </pre>
-Boot:
+
+## Boot from eMMC
 <pre>
 => setenv part 1
 => mmc dev 0 ; ext4load mmc 0:${part} 0x48080000 /boot/Image ; ext4load mmc 0:${part} 0x48000000 /boot/r9a07g044l2-smarc.dtb
