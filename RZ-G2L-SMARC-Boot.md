@@ -39,6 +39,27 @@ tftpboot 0x48000000 /smarc-rzg2l/r9a07g044l2-smarc.dtb && dcache flush
 tftpboot 0x4C000000 /smarc-rzg2l/rzg2_initramfs.cpio.gz && dcache flush
 setenv bootargs 'initrd=0x4C000000,32M'
 booti 0x48080000 - 0x48000000
+
+
+
+# Start SSH Server
+ifconfig eth0 up
+udhcpc eth0
+ifconfig
+
+# need to add a password for root
+passwd
+1234
+
+## dropbear should be already running ##
+
+mkdir -p /mnt/mmcblk0p1 ; mount /dev/mmcblk0p1 /mnt/mmcblk0p1
+mkdir -p /mnt/mmcblk0p2 ; mount /dev/mmcblk0p2 /mnt/mmcblk0p2
+mkdir -p /mnt/mmcblk0p3 ; mount /dev/mmcblk0p3 /mnt/mmcblk0p3
+mkdir -p /mnt/mmcblk0p4 ; mount /dev/mmcblk0p4 /mnt/mmcblk0p4
+
+Conenct with winSCP
+
 </pre>
 
 ## initramfs from SD Card
