@@ -25,6 +25,40 @@ setenv bootargs root=/dev/mmcblk1p2 rootwait init=/bin/sh ; booti 0x48080000 - 0
 setenv bootargs root=/dev/mmcblk1p2 rootwait ; booti 0x48080000 - 0x48000000
 </pre>
 
+## Copy kernel over Eth and boot (initramfs)
+On Board:
+<pre>
+
+# Disable 60 sec watchdog
+=> wdt dev watchdog@12800800 ; wdt stop
+
+setenv ipaddr 10.10.10.60 ; setenv ethaddr 00:ee:ee:11:22:33 ; setenv serverip 10.10.10.30
+
+tftpboot 0x48080000 /smarc-rzg2l/Image && dcache flush
+tftpboot 0x48000000 /smarc-rzg2l/r9a07g044l2-smarc.dtb && dcache flush
+tftpboot 0x4C000000 /smarc-rzg2l/rzg2_initramfs.cpio.gz && dcache flush
+setenv bootargs 'initrd=0x4C000000,32M'
+booti 0x48080000 - 0x48000000
+</pre>
+
+## initramfs from SD Card
+On Board:
+<pre>
+=> mmc dev 1
+=> fatload mmc 1:1 0x4C000000 rzg2_initramfs.cpio.gz
+=> fatload mmc 1:1 0x48080000 Image-smarc-rzg2l.bin
+=> fatload mmc 1:1 0x48000000 Image-r9a07g044l2-smarc.dtb
+=> setenv bootargs 'initrd=0x4C000000,32M'
+=> booti 0x48080000 - 0x48000000
+
+mmc dev 1
+fatload mmc 1:1 0x4C000000 rzg2_initramfs.cpio.gz
+ext4load mmc 1:2 0x48080000 /boot/Image
+ext4load mmc 1:2 0x48000000 /boot/r9a07g044l2-smarc.dtb
+setenv bootargs 'initrd=0x4C000000,32M'
+booti 0x48080000 - 0x48000000
+</pre>
+
 ## When using init=/bin/sh
 After boot:
 <pre>
