@@ -253,3 +253,13 @@ $ reboot
 
 </pre>
 
+## USB Mass Storage (ums) in u-boot
+H/W sections
+=> ums usb0 mmc0.1
+=> ums usb0 mmc0.1
+
+Partitions
+=> ums usb0 mmc 0:2
+
+
+
