@@ -249,7 +249,7 @@ $ reboot
 <pre>
 => setenv part 1
 => mmc dev 0 ; ext4load mmc 0:${part} 0x48080000 /boot/Image ; ext4load mmc 0:${part} 0x48000000 /boot/r9a07g044l2-smarc.dtb
-=> setenv bootargs root=/dev/mmcblk0p1 rootwait ; booti 0x48080000 - 0x48000000
+=> setenv bootargs root=/dev/mmcblk0p${part} rootwait ; booti 0x48080000 - 0x48000000
 
 </pre>
 
