@@ -255,7 +255,19 @@ $ reboot
 => setenv bootargs root=/dev/mmcblk0p${part} rootwait
 => booti 0x48080000 - 0x48000000
 
+
+=> setenv part 2
+=> setenv emmcp2_a 'setenv part 2'
+=> setenv emmcp2_b 'mmc dev 0 ; ext4load mmc 0:${part} 0x48080000 /boot/Image ; ext4load mmc 0:${part} 0x48000000 /boot/r9a07g044l2-smarc.dtb'
+=> setenv emmcp2_c 'setenv bootargs root=/dev/mmcblk0p${part} rootwait'
+=> setenv emmcp2_d 'booti 0x48080000 - 0x48000000'
+=> setenv emmcp2 'run emmcp2_a emmcp2_b emmcp2_c emmcp2_d'
+=> saveenv
 </pre>
+
+
+
+
 
 ## USB Mass Storage (ums) in u-boot
 H/W sections
