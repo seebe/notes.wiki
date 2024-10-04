@@ -9,6 +9,9 @@ Welcome to the notes wiki!
 
 [[RZ/V2L Avnet Boot]]
 
+[[RZ/G3S SMARC Boot]]
+
+
 # BSP Builds
 * [[VLP/G v3.0.6-update3 for RZ/G2H]]
 * [[VLP/G v3.0.6-update3 for RZ/G2L]]
