@@ -11,8 +11,10 @@ Welcome to the notes wiki!
 
 [[RZ/G3S SMARC Boot]]
 
+## eMMC Setup
+[[eMMC]]
 
-# BSP Builds
+## BSP Builds
 * [[VLP/G v3.0.6-update3 for RZ/G2H]]
 * [[VLP/G v3.0.6-update3 for RZ/G2L]]
 
