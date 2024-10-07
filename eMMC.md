@@ -43,12 +43,12 @@ setenv sd_list 'echo partition 2 ; ls mmc 1:2 / ; echo partition 3 ; ls mmc 1:3 
 saveenv
 run sd_list
 
-echo partition 2 ; ls mmc 1:2 / ; echo partition 3 ; ls mmc 1:3 / ; echo partition 4 ; ls mmc 1:4 /
-loadaddr=0x58000000
+=> echo partition 2 ; ls mmc 1:2 / ; echo partition 3 ; ls mmc 1:3 / ; echo partition 4 ; ls mmc 1:4 /
 
 # eMMC Flash
-setenv mmc_list 'echo partition 1 ; ls mmc 0:1 / ; echo partition 2 ; ls mmc 0:2 / ; echo partition 3 ; ls mmc 0:3 / ; echo partition 4 ; ls mmc 0:4 /'
-saveenv
+=> echo partition 1 ; ls mmc 0:1 / ; partition 2 ; ls mmc 0:2 / ; echo partition 3 ; ls mmc 0:3 / ; echo partition 4 ; ls mmc 0:4 /
+=> setenv mmc_list 'echo partition 1 ; ls mmc 0:1 / ; echo partition 2 ; ls mmc 0:2 / ; echo partition 3 ; ls mmc 0:3 / ; echo partition 4 ; ls mmc 0:4 /'
+=> saveenv
 run mmc_list
 </pre>
 
