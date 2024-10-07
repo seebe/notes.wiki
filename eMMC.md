@@ -27,6 +27,7 @@ Partitions
 => setenv mmcp2 'setenv part 2 ; run mmc_a mmc_b mmc_c'
 => setenv mmcp3 'setenv part 3 ; run mmc_a mmc_b mmc_c'
 => setenv mmcp4 'setenv part 4 ; run mmc_a mmc_b mmc_c'
+=> saveenv
 
 run mmcp1  # boot from eMMC partition 1
 run mmcp2  # boot from eMMC partition 2
