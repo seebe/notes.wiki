@@ -1,6 +1,6 @@
 vi ~/.profile
 
-
+## Profile for Yocto (bash)
 <pre>
 alias ls='ls --color=auto -p --group-directories-first'
 alias l='ls -CF'
@@ -36,3 +36,31 @@ fi
 <pre>
 
 
+## Profile for Buildroot (busybox)
+<pre>
+alias ls='ls --color=auto -p --group-directories-first'
+alias l='ls -CF'
+alias la='ls -Ap'
+alias ll='ls -Alp'
+alias lll='ls -lph'
+
+# Default bash colors, but not bold (because sometimes bold makes it hard to see in some terminals)
+#------------------------LS_COLORS='no=00:fi=00:di=00;34:ln=00;36:pi=40;33:so=00;35:do=00;35:bd=40;33;01:cd=40;33;01:or=40;31;01:su=37;41:sg=30;43:tw=30;42:ow=34;42:st=37;44:ex=00;32'
+
+export LS_COLORS
+
+# Simple command prompt (because having a long path as part of the command prompt is annoying)
+#PS1='$ '
+
+# Advanced Command prompt (current path on 1 line, command prompt on next line)
+PS1='\[\e[33m\]DIR: \w\n\[\e[1;32m\]\u$\[\e[00m\] '
+
+# On serial terminals, the default size is 80x24
+# Also, the lines do not wrap when you get to the end of the line (it just overwrites the current line).
+# So, we will resize the window to 120x50. Make sure your terminal is also set to 120x50
+if [ "$(tty)" == "/dev/ttySC0" ] ; then
+  stty cols 120
+  stty rows 50
+fi
+
+<pre>
