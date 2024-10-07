@@ -16,6 +16,7 @@ Partitions
 <pre>
 => setenv file_kernel 'Image'
 => setenv file_dt 'r9a07g044l2-smarc.dtb' # RZ/G2L
+=> setenv file_dt 'r9a08g045s33-smarc.dtb' # RZ/G3S
 => saveenv
 
 
