@@ -190,34 +190,6 @@ Commands to run:
 => run mmc_1_boot
 </pre>
 
-
-
-## Format eMMC as ext4 (4 partitions)
-<pre>
-fdisk /dev/mmcblk0
-
-m for help
-
-# delete any existing partition
-d
-
-# make 4 primary ext4 partitions, 2GB each. They are only 2GB to make them format faster.
-n  p  1  {enter} +2G
-n  p  2  {enter} +2G
-n  p  3  {enter} +2G
-n  p     {enter} +2G     << note that it does not ask you for the partition number
-w
-
-
-
-# format the new partitions
-$ mkfs.ext4 /dev/mmcblk0p1
-$ mkfs.ext4 /dev/mmcblk0p2
-$ mkfs.ext4 /dev/mmcblk0p3
-$ mkfs.ext4 /dev/mmcblk0p4
-</pre>
-
-
 ## Program BSP into eMMC over Ethernet
 
 On board:
@@ -264,9 +236,6 @@ $ reboot
 => setenv emmcp2 'run emmcp2_a emmcp2_b emmcp2_c emmcp2_d'
 => saveenv
 </pre>
-
-
-
 
 
 ## USB Mass Storage (ums) in u-boot
