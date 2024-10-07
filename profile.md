@@ -33,7 +33,7 @@ if [ "$(tty)" == "/dev/ttySC0" ] ; then
   stty rows 50
 fi
 
-<pre>
+</pre>
 
 
 ## Profile for Buildroot (busybox)
@@ -63,4 +63,4 @@ if [ "$(tty)" == "/dev/ttySC0" ] ; then
   stty rows 50
 fi
 
-<pre>
+</pre>
