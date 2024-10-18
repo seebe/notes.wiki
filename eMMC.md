@@ -53,6 +53,7 @@ run mmc_list
 </pre>
 
 ## Format eMMC as ext4 (4 partitions)
+First boot using initramfs, SD card or USB Flash drive.
 <pre>
 fdisk /dev/mmcblk0
 
