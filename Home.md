@@ -29,4 +29,7 @@ Welcome to the notes wiki!
 
 $ tftp -g -r desktop-shell.so 10.10.10.30
 
+$ tftp 10.10.10.30 -c get devmem2
+
 </pre>
+
