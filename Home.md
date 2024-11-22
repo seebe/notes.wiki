@@ -43,6 +43,8 @@ $ tftp -g -r desktop-shell.so 10.10.10.30
 
 $ tftp 10.10.10.30 -c get devmem2
 
+    ### note, if devmem2 was built with Yocto, devmem2 will want to look in /lib64 for the libraries (so just copy the form /lib to /lib64, or make a symlink)
+
 $ tftp 10.10.10.30 -c put /tmp/link_reg.txt
                       put localfile remotefile
 
