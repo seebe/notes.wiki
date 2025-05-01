@@ -9,6 +9,8 @@ Welcome to the notes wiki!
 
 [[RZ/V2L Avnet Boot]]
 
+[[RZ/V2H EVK Boot]]
+
 [[RZ/G3S SMARC Boot]]
 
 ## Profile
