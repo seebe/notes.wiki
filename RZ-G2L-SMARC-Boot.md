@@ -86,6 +86,8 @@ After boot:
 #Mount things needed by this script
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
+
+mount -t debugfs debugfs /sys/kernel/debug
 </pre>
 
 ## 16MB
