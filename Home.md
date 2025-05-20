@@ -13,6 +13,8 @@ Welcome to the notes wiki!
 
 [[RZ/G3S SMARC Boot]]
 
+[[Mainline]]
+
 ## Profile
 [[profile]]
 
