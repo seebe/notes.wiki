@@ -10,3 +10,13 @@ So, you need to change these to =y
 * CONFIG_VIDEO_RENESAS_VSP1=y
 * CONFIG_DRM_RZG2L_DU=y
 * DRM_RZG2L_MIPI_DSI=y
+
+## Renesas defconfig maintained by Geert
+* https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-devel.git/log/?h=topic/renesas-defconfig
+* https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-devel.git/tree/arch/arm64/configs/renesas_defconfig?h=topic/renesas-defconfig
+<pre>
+$ cd arch/arm64/configs
+$ wget https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-devel.git/tree/arch/arm64/configs/renesas_defconfig?h=topic/renesas-defconfig
+$ cd ../../..
+$ make -j24 O=.out renesas_defconfig
+</pre>
