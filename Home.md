@@ -1,6 +1,6 @@
 Welcome to the notes wiki!
 
-
+## Boards
 [[RZ/G2L SMARC Boot]]
 
 [[RZ/G2UL SMARC Boot]]
@@ -14,6 +14,9 @@ Welcome to the notes wiki!
 [[RZ/G3S SMARC Boot]]
 
 [[Mainline]]
+
+## SoC IDs
+[[SoC ID]]
 
 ## Profile
 [[profile]]
